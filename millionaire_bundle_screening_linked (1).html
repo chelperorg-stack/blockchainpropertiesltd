@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millionaire Bundle | Financial Freedom Screening</title>
+<style>
+:root{--gold:#d8b45a;--ink:#151515;--paper:#f6f5f1;--muted:#666;--line:#ddd8cb;--green:#247a4b;--red:#b13c36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.55 Arial,Helvetica,sans-serif;color:#222}
+.wrap{max-width:850px;margin:24px auto;padding:0 16px 40px}
+.hero{background:var(--ink);color:white;padding:28px;border-radius:18px;border-bottom:5px solid var(--gold)}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:1.4px;font-size:.8rem}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:8px 0 14px}
+.hero p{margin:8px 0;color:#eee}
+.note{font-size:.9rem;color:#eee}
+.progressbox,.section,.result,.offer{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.progress-track{height:9px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;width:0;background:var(--gold);transition:width .2s}
+.section h2{margin:0 0 6px;font-size:1.25rem}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+.question{padding:14px 0;border-top:1px solid #eee}
+.question:first-of-type{border-top:0}
+.question label{display:block;font-weight:700;margin-bottom:8px}
+select,input[type=url]{width:100%;padding:12px;border:1px solid #bbb;border-radius:9px;background:white;font:inherit}
+.diagnosis{margin-top:14px;background:#f7f6f2;border-radius:10px;padding:14px}
+.status{display:inline-block;font-size:.8rem;font-weight:700;padding:4px 9px;border-radius:99px;background:#eee}
+.status.pass{background:#e2f2e8;color:var(--green)}.status.fail{background:#fbe7e5;color:var(--red)}
+.diagnosis h3{margin:12px 0 4px;font-size:1rem}
+.diagnosis p{margin:4px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
+.primary{background:var(--ink);color:white}.secondary{background:white;border:1px solid #aaa;color:#222}
+.offer-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.offer-buttons a{display:inline-block;text-decoration:none;background:var(--ink);color:white;padding:10px 14px;border-radius:9px;font-weight:700}
+.offer-buttons a.disabled{opacity:.45;pointer-events:none}
+.result strong{display:block;font-size:1.2rem;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+small,.disclaimer{color:var(--muted);font-size:.82rem}
+footer{padding:18px 4px}
+@media print{body{background:white}.wrap{max-width:none;margin:0;padding:0}.hero,.section,.progressbox,.result,.offer{break-inside:avoid;box-shadow:none}.actions,.offer-buttons{display:none}select,input{border:0;padding:2px} }
+
+.offer-step{margin-top:16px;padding:15px;border:1px dashed var(--gold);border-radius:10px;background:#fffdf7}
+.offer-step h3{margin:0 0 10px;font-size:1rem}
+.step-offer-button{display:inline-block;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">THE WEALTH-BUILDING SCREENING</div>
+<h1>MILLIONAIRE BUNDLE</h1>
+<p><strong>Do you know that you can build wealth and work towards becoming a millionaire?</strong></p>
+<p>Discover your financial position through a simple screening process. Receive a diagnosis, practical treatment steps and access to wealth-building offers.</p>
+<p class="note">Answer honestly. This screening is an educational framework, not a guarantee of future wealth.</p>
+</header>
+
+<div class="progressbox">
+<strong>Screening progress</strong>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div id="progressText">0 of 13 questions answered</div>
+</div>
+
+<form id="screening">
+<section class="section" data-section="career">
+<h2>STEP 1 — INCOME AND CAREER</h2>
+<p class="sub">Build your income foundation through employment, business or professional skills.</p>
+<div class="question"><label for="q1">1. Do you have a job or business?</label><select id="q1" name="q1" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="question"><label for="q2">2. How long does it take a novice to learn your current job or profession?</label><select id="q2" name="q2" data-type="duration"><option value="">Select an answer</option><option value="fail">A. One month</option><option value="fail">B. Three months</option><option value="fail">C. Six months</option><option value="fail">D. One week</option><option value="pass">E. One year or more — Pass</option></select></div>
+<div class="question"><label for="q3">3. How long have you been in your present career?</label><select id="q3" name="q3" data-type="duration"><option value="">Select an answer</option><option value="fail">A. One month</option><option value="fail">B. Three months</option><option value="fail">C. Six months</option><option value="fail">D. One week</option><option value="pass">E. One year or more — Pass</option></select></div>
+<div class="question"><label for="q4">4. Have you reached the apex of your profession?</label><select id="q4" name="q4" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-career"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the questions to receive your diagnosis.</p><h3>Treatment</h3><p>Choose a career or business you can develop deeply. Invest time in learning, practise consistently, improve your skills and work towards professional mastery. Build a reliable income source and seek opportunities for growth.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Career Growth Offer</h3>
+<a class="primary step-offer-button" href="https://drive.google.com/file/d/1StrvDHQsTVCM9Rq_vPAUt_zZxdYjrAUS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Career Growth Offer</a>
+</div>
+</section>
+
+<section class="section" data-section="saving">
+<h2>STEP 1B — AUTOMATED SAVING AND INVESTING</h2>
+<p class="sub">Create a disciplined system for regular investment.</p>
+<div class="question"><label for="q5">5. Do you have a direct debit or automatic deduction from your income for investment?</label><select id="q5" name="q5" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="question"><label for="q6">6. Are you a member of an investment club or cooperative society?</label><select id="q6" name="q6" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="question"><label for="q7">7. Is your regular investment deduction up to 30% of your net income?</label><select id="q7" name="q7" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-saving"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the questions to receive your diagnosis.</p><h3>Treatment</h3><p>Create a disciplined investment system. Consider automating contributions and working towards investing a meaningful portion of your net income, with 30% as this programme’s target. Adjust the amount to your essential expenses, debts and financial responsibilities.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Automatic Investment Offer</h3>
+<a class="primary step-offer-button" href="https://docs.google.com/presentation/d/1Bo5T_JWgFPdleD6DrmzsPE9nBgcs8bf2AAd3holYg5k/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Automatic Investment Offer</a>
+</div>
+</section>
+
+<section class="section" data-section="reserve">
+<h2>STEP 2A — CAPITAL PRESERVATION</h2>
+<div class="question"><label for="q8">8. Do you have investments in a fixed-income or money-market fund?</label><select id="q8" name="q8" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="question"><label for="q9">9. Can your fixed-income or money-market investments cover six months of your living expenses?</label><select id="q9" name="q9" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-reserve"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the questions to receive your diagnosis.</p><h3>Treatment</h3><p>Build an emergency reserve and consider suitable lower-risk instruments such as Treasury bills, government bonds, money-market funds or other regulated fixed-income products. Aim for a reserve equivalent to six months of essential living expenses. These products still carry risks, including inflation and issuer risk.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Reserve Offer</h3>
+<a class="primary step-offer-button" href="https://docs.google.com/presentation/d/1LCn7mQLySNpYzLFvcPJTcgtzh0MAjZGnN_-O44FQf34/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Capital Preservation Offer</a>
+</div>
+</section>
+
+<section class="section" data-section="income">
+<h2>STEP 2B — STABILITY AND INCOME</h2>
+<div class="question"><label for="q10">10. Do you have a monthly direct deduction for real estate or dividend-stock purchases?</label><select id="q10" name="q10" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-income"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the question to receive your diagnosis.</p><h3>Treatment</h3><p>Consider consistent, diversified investments in real estate and dividend-paying stocks. Understand the risks, costs, liquidity and income variability before investing.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Income Offer</h3>
+<a class="primary step-offer-button" href="https://docs.google.com/presentation/d/1IVpSXo1sqg9okv0GEcR-wmFHdVP6wZrkLo5rx_zgNi0/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Stability and Income Offer</a>
+</div>
+</section>
+
+<section class="section" data-section="growth">
+<h2>STEP 2C — WEALTH ACCELERATION</h2>
+<div class="question"><label for="q11">11. Do you have investments in growth stocks or primary market offers?</label><select id="q11" name="q11" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="question"><label for="q12">12. Do you have a well-structured business that does not require your daily involvement in its operations?</label><select id="q12" name="q12" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-growth"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the questions to receive your diagnosis.</p><h3>Treatment</h3><p>Growth investments and scalable businesses may help accelerate wealth creation, but they can also involve substantial risk. Invest only after research, diversification and careful assessment of your ability to withstand losses.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Wealth Acceleration Offer</h3>
+<a class="primary step-offer-button" href="https://drive.google.com/file/d/1StrvDHQsTVCM9Rq_vPAUt_zZxdYjrAUS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Wealth Acceleration Offer</a>
+</div>
+</section>
+
+<section class="section" data-section="consistency">
+<h2>STEP 3 — CONSISTENCY AND COMPOUNDING</h2>
+<div class="question"><label for="q13">13. Have you consistently followed your wealth-building plan and reinvested income or dividends for ten years?</label><select id="q13" name="q13" data-type="yesno"><option value="">Select an answer</option><option value="pass">Yes — Pass</option><option value="fail">No — Fail</option></select></div>
+<div class="diagnosis" id="diag-consistency"><span class="status">Pending</span><h3>Diagnosis</h3><p>Complete the question to receive your diagnosis.</p><h3>Treatment</h3><p>Develop a long-term investment habit. Invest consistently within your means, review your portfolio periodically and reinvest income when appropriate. Compounding can support wealth growth, but outcomes depend on investment performance, fees, inflation and market conditions.</p></div>
+
+<div class="offer-step">
+<h3>Offer — Long-Term Wealth Offer</h3>
+<a class="primary step-offer-button" href="https://drive.google.com/file/d/1StrvDHQsTVCM9Rq_vPAUt_zZxdYjrAUS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Long-Term Wealth Offer</a>
+</div>
+</section>
+
+
+
+<section class="result" id="finalResult" aria-live="polite">
+<h2>Your Final Result</h2>
+<strong>Complete the screening</strong>
+<p>Answer all 13 questions to see your final result.</p>
+</section>
+<div class="actions">
+<button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+<button type="reset" class="secondary" id="resetBtn">Reset Screening</button>
+</div>
+</form>
+<footer><p class="disclaimer">Disclaimer: This screening is educational and does not constitute personal financial, investment or legal advice. Investing involves risk, and returns or millionaire status are not guaranteed. Seek independent advice before making investment decisions.</p></footer>
+</div>
+<script>
+const groups={
+career:{keys:["q1","q2","q3","q4"],title:"Career and income foundation"},
+saving:{keys:["q5","q6","q7"],title:"Automated saving and investing"},
+reserve:{keys:["q8","q9"],title:"Capital preservation"},
+income:{keys:["q10"],title:"Stability and income"},
+growth:{keys:["q11","q12"],title:"Wealth acceleration"},
+consistency:{keys:["q13"],title:"Consistency and compounding"}
+};
+const form=document.getElementById("screening");
+const questions=[...form.querySelectorAll("select[data-type]")];
+function statusFor(keys){
+ const vals=keys.map(k=>document.getElementById(k).value);
+ if(vals.some(v=>!v))return "pending";
+ return vals.every(v=>v==="pass")?"pass":"fail";
+}
+function refresh(){
+ const answered=questions.filter(q=>q.value).length;
+ document.getElementById("progressText").textContent=`${answered} of ${questions.length} questions answered`;
+ document.getElementById("progressFill").style.width=(answered/questions.length*100)+"%";
+ Object.entries(groups).forEach(([name,g])=>{
+  const s=statusFor(g.keys), box=document.getElementById("diag-"+name), badge=box.querySelector(".status");
+  badge.className="status"+(s==="pass"?" pass":s==="fail"?" fail":"");
+  badge.textContent=s==="pass"?"PASS":s==="fail"?"NEEDS ATTENTION":"Pending";
+  const p=box.querySelector("h3").nextElementSibling;
+  p.textContent=s==="pending"?"Complete the questions to receive your diagnosis.":s==="pass"?`Your answers meet the ${g.title.toLowerCase()} screening criteria.`:`One or more ${g.title.toLowerCase()} criteria need attention. Review the treatment and work on the gaps identified.`;
+ });
+ const complete=answered===questions.length;
+ const passed=complete&&Object.values(groups).every(g=>statusFor(g.keys)==="pass");
+ const result=document.getElementById("finalResult");
+ result.innerHTML=complete?(passed?'<span class="status pass">SCREENING COMPLETE</span><strong>Congratulations!</strong><p>You have passed all screening criteria in the Millionaire Bundle framework. Continue implementing your wealth-building plan with discipline and patience.</p><p><b>Welcome to the Millionaire Bundle community. See you at the top.</b></p>':'<span class="status fail">ACTION REQUIRED</span><strong>Your wealth-building plan needs attention.</strong><p>You completed the screening, but one or more criteria did not pass. Review the diagnosis and treatment in each section and work on the areas that need improvement.</p>'):'<h2>Your Final Result</h2><strong>Complete the screening</strong><p>Answer all 13 questions to see your final result.</p>';
+}
+questions.forEach(q=>q.addEventListener("change",refresh));
+form.addEventListener("reset",()=>setTimeout(refresh,0));
+refresh();
+</script>
+</body>
+</html>
